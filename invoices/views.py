@@ -54,7 +54,7 @@ class CustomerViewSet(viewsets.ModelViewSet):
     partial_update=extend_schema(
         summary="Partially update an invoice", tags=["Invoices"]
     ),
-    destroy=extend_schema(summary="Deleta an invoice", tags=["Invoices"]),
+    destroy=extend_schema(summary="Delete an invoice", tags=["Invoices"]),
 )
 class InvoiceViewSet(viewsets.ModelViewSet):
     queryset = Invoice.objects.all()
