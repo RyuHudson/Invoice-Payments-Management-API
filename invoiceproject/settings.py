@@ -105,6 +105,13 @@ REST_FRAMEWORK = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Invoice & Payments Management API",
+    "DESCRIPTION": "REST API for managing customers, invoices, line items and payments, "  # noqa
+    "with PDF invoices and a summary report.",
+    "VERSION": "1.0.0",
+}
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",  # noqa
