@@ -1,5 +1,6 @@
 from .models import Customer, Invoice, LineItem, Payment
 from rest_framework import serializers
+from django.db import transaction
 
 
 class CustomerSerializer(serializers.ModelSerializer):
@@ -68,6 +69,7 @@ class InvoiceSerializer(serializers.ModelSerializer):
     def get_total(self, obj):
         return obj.total
 
+    @transaction.atomic
     def create(self, validated_data):
         line_items_data = validated_data.pop("line_items", [])
         invoice = Invoice.objects.create(**validated_data)
